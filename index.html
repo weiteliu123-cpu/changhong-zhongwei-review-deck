@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>长虹众维 2026 经营述职</title>
+  <style>
+    :root {
+      --paper: #07111f;
+      --ink: #fff7ee;
+      --muted: rgba(255,247,238,.68);
+      --line: rgba(255,255,255,.13);
+      --blue: #4aa3ff;
+      --blue-soft: rgba(74, 163, 255, .14);
+      --green: #38d6a0;
+      --green-soft: rgba(56, 214, 160, .14);
+      --red: #ff746b;
+      --red-soft: rgba(255, 116, 107, .14);
+      --amber: #d8b36a;
+      --amber-soft: rgba(216, 179, 106, .15);
+      --violet: #9b8cff;
+      --violet-soft: rgba(155, 140, 255, .14);
+      --card: rgba(255, 255, 255, .065);
+      --navy: #fff7ee;
+      --slate: rgba(255,247,238,.78);
+      --logo: #4aa3ff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 16% 12%, rgba(74,163,255,.18), transparent 32rem),
+        radial-gradient(circle at 88% 18%, rgba(56,214,160,.10), transparent 30rem),
+        linear-gradient(135deg, #07111f 0%, #101827 48%, #050912 100%);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 42px 58px 74px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 22px;
+      opacity: 0;
+      transform: translateX(34px);
+      pointer-events: none;
+      transition: opacity .38s ease, transform .38s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      z-index: 3;
+    }
+
+    .chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 28px;
+    }
+
+    .slide:not(.cover-slide) .chrome {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+    }
+
+    .slide:not(.cover-slide) .chrome .kicker {
+      justify-self: start;
+    }
+
+    .kicker {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      background: rgba(255,255,255,.06);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .logo-img {
+      width: 46px;
+      height: 46px;
+      display: block;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 28px rgba(0,0,0,.32));
+    }
+
+    .brand-text {
+      display: grid;
+      gap: 2px;
+      line-height: 1.1;
+    }
+    .brand-text b {
+      font-size: 15px;
+      letter-spacing: .02em;
+    }
+    .brand-text small {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .chrome-brand .logo-img {
+      width: 34px;
+      height: 34px;
+    }
+
+    .cover-slide {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(74,163,255,.22), transparent 32rem),
+        radial-gradient(circle at 88% 18%, rgba(56,214,160,.12), transparent 30rem),
+        linear-gradient(135deg, #07111f 0%, #111b2b 50%, #050912 100%);
+    }
+
+    .cover-slide .chrome .kicker,
+    .cover-slide .chrome .tag {
+      color: rgba(255,247,238,.72);
+      border-color: rgba(255,255,255,.16);
+      background: rgba(255,255,255,.055);
+    }
+
+    .cover-panel {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 52px;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .cover-brand {
+      align-self: stretch;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.045));
+      border-radius: 8px;
+      min-height: 470px;
+    }
+
+    .cover-brand .logo-img {
+      width: 172px;
+      height: 172px;
+      margin-bottom: 26px;
+    }
+
+    .cover-brand-name {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+    .cover-brand-sub {
+      margin-top: 12px;
+      color: rgba(255,247,238,.62);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .cover-copy {
+      display: grid;
+      align-content: center;
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .cover-brand {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .cover-eyebrow {
+      color: var(--amber);
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .cover-title {
+      color: var(--ink);
+      font-size: clamp(58px, 6.8vw, 90px);
+      line-height: .98;
+      letter-spacing: 0;
+      max-width: 760px;
+    }
+
+    .cover-subtitle {
+      margin-top: 28px;
+      color: rgba(255,247,238,.78);
+      font-size: 24px;
+      line-height: 1.4;
+      font-weight: 800;
+    }
+
+    .cover-meta {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 690px;
+    }
+    .cover-meta .meta-card {
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.065);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .meta-card b {
+      display: block;
+      color: var(--ink);
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+    .meta-card span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      max-width: 980px;
+      font-size: clamp(48px, 6.5vw, 92px);
+      line-height: .98;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+    h2 {
+      font-size: clamp(30px, 3.3vw, 46px);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 850;
+    }
+    p, li {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    strong { color: var(--ink); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: end;
+      gap: 42px;
+    }
+
+    .subtitle {
+      margin-top: 26px;
+      max-width: 720px;
+      font-size: 23px;
+      line-height: 1.45;
+      color: rgba(255,247,238,.78);
+    }
+
+    .stamp {
+      justify-self: end;
+      width: min(36vw, 440px);
+      aspect-ratio: 1;
+      border: 2px solid var(--blue);
+      background: var(--blue-soft);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 28px;
+      position: relative;
+    }
+
+    .stamp::before,
+    .stamp::after {
+      content: "";
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border: 2px solid var(--blue);
+    }
+    .stamp::before { top: -10px; left: -10px; border-right: 0; border-bottom: 0; }
+    .stamp::after { right: -10px; bottom: -10px; border-left: 0; border-top: 0; }
+
+    .stamp .big {
+      align-self: center;
+      font-size: clamp(64px, 10vw, 126px);
+      font-weight: 950;
+      color: var(--blue);
+      line-height: .9;
+    }
+
+    .stamp .small {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 8px;
+      padding: 20px;
+      min-width: 0;
+      box-shadow: 0 18px 42px rgba(17, 26, 46, .08);
+    }
+
+    .metric {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 10px;
+      min-height: 150px;
+    }
+    .metric .label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .metric .value {
+      font-size: clamp(28px, 3.6vw, 48px);
+      font-weight: 950;
+      line-height: .95;
+      white-space: nowrap;
+    }
+    .metric .note {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+    .flat { color: var(--amber); }
+    .blue { color: var(--blue); }
+    .violet { color: var(--violet); }
+
+    .icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .i-up { background: var(--green-soft); color: var(--green); }
+    .i-down { background: var(--red-soft); color: var(--red); }
+    .i-warn { background: var(--amber-soft); color: var(--amber); }
+    .i-blue { background: var(--blue-soft); color: var(--blue); }
+    .i-violet { background: var(--violet-soft); color: var(--violet); }
+
+    .lead {
+      font-size: 20px;
+      line-height: 1.38;
+      color: rgba(255,247,238,.88);
+      max-width: 980px;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 148px 1fr 82px;
+      gap: 14px;
+      align-items: center;
+    }
+    .bar-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: rgba(255,247,238,.86);
+    }
+    .bar-track {
+      height: 16px;
+      background: rgba(16,19,34,.08);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: var(--w);
+      background: var(--c);
+      transform-origin: left center;
+    }
+    .bar-num {
+      font-size: 17px;
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .data-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 86px;
+      margin: 0 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 950;
+      letter-spacing: 0;
+      border: 1px solid currentColor;
+      background: rgba(255,255,255,.07);
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+      white-space: nowrap;
+    }
+    .chip-green { color: var(--green); }
+    .chip-blue { color: var(--blue); }
+
+    @keyframes numberPop {
+      0% { opacity: 0; transform: translateY(12px) scale(.94); filter: blur(2px); }
+      70% { opacity: 1; transform: translateY(-2px) scale(1.045); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    @keyframes barGrow {
+      0% { transform: scaleX(0); opacity: .55; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+
+    @keyframes chipGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(255,255,255,0); transform: translateY(0); }
+      45% { box-shadow: 0 0 22px color-mix(in srgb, currentColor 38%, transparent); transform: translateY(-1px); }
+    }
+
+    .slide.active .metric .value,
+    .slide.active .bar-num,
+    .slide.active .stamp .big {
+      animation: numberPop .72s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .slide.active .bar-fill {
+      animation: barGrow .82s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .slide.active .data-chip {
+      animation: numberPop .72s cubic-bezier(.2,.8,.2,1) both, chipGlow 1.9s ease-in-out .72s 2;
+    }
+
+    .slide.active .metric:nth-child(2) .value,
+    .slide.active .bar-row:nth-child(2) .bar-fill,
+    .slide.active .bar-row:nth-child(2) .bar-num {
+      animation-delay: .08s;
+    }
+
+    .slide.active .metric:nth-child(3) .value,
+    .slide.active .bar-row:nth-child(3) .bar-fill,
+    .slide.active .bar-row:nth-child(3) .bar-num {
+      animation-delay: .16s;
+    }
+
+    .slide.active .metric:nth-child(4) .value,
+    .slide.active .bar-row:nth-child(4) .bar-fill,
+    .slide.active .bar-row:nth-child(4) .bar-num {
+      animation-delay: .24s;
+    }
+
+    .compare {
+      display: grid;
+      gap: 14px;
+    }
+    .compare-line {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: rgba(255,255,255,.055);
+    }
+    .compare-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .compare-head b { font-size: 18px; }
+    .two-bars {
+      display: grid;
+      gap: 8px;
+    }
+    .mini-bar {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .flow .step {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: rgba(255,255,255,.06);
+      position: relative;
+      min-height: 170px;
+    }
+    .flow .step:not(:last-child)::after {
+      content: ">";
+      position: absolute;
+      right: -13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      z-index: 2;
+    }
+    .step-num {
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .bullets {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .bullet {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .bullet-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 900;
+      margin-top: 1px;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .matrix .cell {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: rgba(255,255,255,.06);
+      min-height: 168px;
+    }
+    .cell h3 { margin-bottom: 10px; }
+
+    .section-title {
+      display: grid;
+      gap: 16px;
+      align-content: center;
+    }
+
+    .callout {
+      border-left: 6px solid var(--blue);
+      background: rgba(255,255,255,.06);
+      padding: 22px 24px;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 18px 44px rgba(16, 19, 34, .06);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .phase {
+      border-top: 5px solid var(--blue);
+      background: rgba(255,255,255,.06);
+      border-radius: 0 0 8px 8px;
+      padding: 18px;
+      min-height: 214px;
+      box-shadow: 0 18px 44px rgba(16, 19, 34, .05);
+    }
+    .phase:nth-child(2) { border-color: var(--green); }
+    .phase:nth-child(3) { border-color: var(--amber); }
+    .phase:nth-child(4) { border-color: var(--violet); }
+
+    .quote {
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.18;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .nav {
+      position: fixed;
+      right: 34px;
+      bottom: 26px;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.82);
+      color: var(--blue);
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .counter {
+      position: fixed;
+      left: 56px;
+      bottom: 34px;
+      z-index: 10;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    .progress {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 10%;
+      background: var(--blue);
+      z-index: 10;
+      transition: width .3s ease;
+    }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .deck { height: auto; }
+      .slide {
+        position: relative;
+        min-height: 100vh;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        padding: 28px 20px 64px;
+        display: none;
+      }
+      .slide.active { display: grid; }
+      .hero, .split, .grid-2, .grid-3, .grid-4, .flow, .timeline, .matrix {
+        grid-template-columns: 1fr;
+      }
+      .stamp { justify-self: start; width: 100%; max-width: 340px; }
+      .bar-row { grid-template-columns: 116px 1fr 68px; }
+      .flow .step:not(:last-child)::after { display: none; }
+      .nav { right: 20px; }
+      .counter { left: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <template id="zhongwei-logo-template">
+    <img class="logo-img" src="assets/always-zhongwei-logo.png" alt="ALWAYS 众维" />
+  </template>
+  <main class="deck">
+    <section class="slide active cover-slide">
+      <div class="chrome">
+        <div class="kicker">ALWAYS ZHONGWEI</div>
+        <div class="tag">Mid-Year Operating Review</div>
+      </div>
+      <div class="cover-panel">
+        <div class="cover-brand">
+          <div class="logo-slot"></div>
+          <div class="cover-brand-name">ALWAYS 众维</div>
+          <div class="cover-brand-sub">Changhong Zhongwei Team</div>
+        </div>
+        <div class="cover-copy">
+          <div class="cover-eyebrow">长虹众维团队</div>
+          <h1 class="cover-title">2026 上半年述职报告</h1>
+          <p class="cover-subtitle">经营复盘 · 结构分析 · 增长举措</p>
+          <div class="cover-meta">
+            <div class="meta-card"><b>1-5 月</b><span>经营数据口径</span></div>
+            <div class="meta-card"><b>组织发展</b><span>核心诊断方向</span></div>
+            <div class="meta-card"><b>恢复增长</b><span>后续行动路径</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome">
+        <div class="kicker">01 / Executive Summary</div>
+        <div class="tag">先给结论</div>
+      </div>
+      <div class="section-title">
+        <h2>上半年保费基础仍在，增长结构需要修复</h2>
+        <p class="lead">FYP、活动率、活动人力仍有支撑，说明队伍具备持续经营基础；但 FYC、优增、主管数、新人贡献和留存同步承压，说明未来增长供给需要重点建设。</p>
+        <div class="grid-4">
+          <div class="card metric">
+            <span class="icon i-up">↑</span>
+            <div class="label">FYP 年累计</div>
+            <div class="value up">+9%</div>
+            <div class="note">20,616,794 vs 18,899,089</div>
+          </div>
+          <div class="card metric">
+            <span class="icon i-down">↓</span>
+            <div class="label">FYC 年累计</div>
+            <div class="value down">-4%</div>
+            <div class="note">价值转化与佣金效率承压</div>
+          </div>
+          <div class="card metric">
+            <span class="icon i-down">↓</span>
+            <div class="label">主管数</div>
+            <div class="value down">-38%</div>
+            <div class="note">10 人 vs 去年 16 人</div>
+          </div>
+          <div class="card metric">
+            <span class="icon i-down">↓</span>
+            <div class="label">优增人力</div>
+            <div class="value down">-52%</div>
+            <div class="note">优质新增人力储备不足</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome">
+        <div class="kicker">02 / Performance Surface</div>
+        <div class="tag">表面有增长，结构有隐忧</div>
+      </div>
+      <div class="split">
+        <div class="section-title">
+          <h2>保费规模保持增长，产能质量需要提升</h2>
+          <div class="bullets">
+            <div class="bullet"><div class="bullet-dot">1</div><p><strong>规模基础：</strong>FYP 年累计增长 9%，活动人力与活动率同步提升。</p></div>
+            <div class="bullet"><div class="bullet-dot">2</div><p><strong>价值产能：</strong>FYC 年累计下降 4%，活动人均 NoP 下降 2%。</p></div>
+            <div class="bullet"><div class="bullet-dot">3</div><p><strong>改善方向：</strong>后续重点提升高质量产能和组织发展承接能力。</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>关键经营指标 YTD 对比</h3>
+          <div class="bar-list">
+            <div class="bar-row">
+              <div class="bar-label">FYP</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:72%;--c:var(--green)"></div></div>
+              <div class="bar-num up">+9%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">FYC</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:42%;--c:var(--red)"></div></div>
+              <div class="bar-num down">-4%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">NOP</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:58%;--c:var(--green)"></div></div>
+              <div class="bar-num up">+3%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">活动人力</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:64%;--c:var(--green)"></div></div>
+              <div class="bar-num up">+5%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">活动率</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:76%;--c:var(--green)"></div></div>
+              <div class="bar-num up">+7.4pp</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">人均 NoP</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:38%;--c:var(--red)"></div></div>
+              <div class="bar-num down">-2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome">
+        <div class="kicker">03 / Organization Engine</div>
+        <div class="tag">组织发展</div>
+      </div>
+      <div class="section-title">
+        <h2>组织发展需要恢复主管牵引和骨干培养</h2>
+        <p class="lead">主管数、优增人力、在册人力同步下降，说明团队需要重点恢复主管牵引、关键人培养和组织发展节奏。</p>
+        <div class="grid-4">
+          <div class="card metric">
+            <span class="icon i-down">↓</span>
+            <div class="label">优增人力</div>
+            <div class="value down">22</div>
+            <div class="note">去年同期 46，下降 52%</div>
+          </div>
+          <div class="card metric">
+            <span class="icon i-down">↓</span>
+            <div class="label">优增率</div>
+            <div class="value down">3.3%</div>
+            <div class="note">去年 6.4%，下降 3.1pp</div>
+          </div>
+          <div class="card metric">
+            <span class="icon i-down">↓</span>
+            <div class="label">主管数</div>
+            <div class="value down">10</div>
+            <div class="note">去年 16，下降 38%</div>
+          </div>
+          <div class="card metric">
+            <span class="icon i-down">↓</span>
+            <div class="label">在册人力</div>
+            <div class="value down">134</div>
+            <div class="note">去年 147，下降 9%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome">
+        <div class="kicker">04 / Newcomer Quality</div>
+        <div class="tag">新人有活动，但没形成产能</div>
+      </div>
+      <div class="split">
+        <div class="card">
+          <h3>新人指标观察</h3>
+          <div class="compare">
+            <div class="compare-line">
+              <div class="compare-head"><b>新人活动率</b><span class="up">+7.3pp</span></div>
+              <div class="two-bars">
+                <div class="mini-bar"><span>2025</span><div class="bar-track"><div class="bar-fill" style="--w:52%;--c:var(--muted)"></div></div><span>51.5%</span></div>
+                <div class="mini-bar"><span>2026</span><div class="bar-track"><div class="bar-fill" style="--w:59%;--c:var(--green)"></div></div><span>58.8%</span></div>
+              </div>
+            </div>
+            <div class="compare-line">
+              <div class="compare-head"><b>新人 FYP 占比</b><span class="down">-15.2pp</span></div>
+              <div class="two-bars">
+                <div class="mini-bar"><span>2025</span><div class="bar-track"><div class="bar-fill" style="--w:76%;--c:var(--muted)"></div></div><span>32.6%</span></div>
+                <div class="mini-bar"><span>2026</span><div class="bar-track"><div class="bar-fill" style="--w:41%;--c:var(--red)"></div></div><span>17.4%</span></div>
+              </div>
+            </div>
+            <div class="compare-line">
+              <div class="compare-head"><b>新人活动人均产能</b><span class="down">-38%</span></div>
+              <div class="two-bars">
+                <div class="mini-bar"><span>2025</span><div class="bar-track"><div class="bar-fill" style="--w:82%;--c:var(--muted)"></div></div><span>36,320</span></div>
+                <div class="mini-bar"><span>2026</span><div class="bar-track"><div class="bar-fill" style="--w:51%;--c:var(--red)"></div></div><span>22,411</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-title">
+          <h2>新人活动基础有所提升，持续产能仍需加强</h2>
+          <div class="bullets">
+            <div class="bullet"><div class="bullet-dot">1</div><p><strong>短期激活有效：</strong>首三月 NPA 津贴率提升 <span class="data-chip chip-green">+9.6%</span>，DAPA 转任率提升 <span class="data-chip chip-blue">+10.2%</span>。</p></div>
+            <div class="bullet"><div class="bullet-dot">2</div><p><strong>持续产能：</strong>一年内新人 FYP 占比和新人活动人均产能需要提升。</p></div>
+            <div class="bullet"><div class="bullet-dot">3</div><p><strong>骨干培养：</strong>新人中具备持续带动能力的骨干仍需进一步筛选和培养。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome">
+        <div class="kicker">05 / Activity Mechanism</div>
+        <div class="tag">活动机制需要协同</div>
+      </div>
+      <div class="section-title">
+        <h2>大团队活动需要提升协同参与和公共带动</h2>
+        <div class="matrix">
+          <div class="cell">
+            <span class="icon i-warn">!</span>
+            <h3>AM 大区独立经费</h3>
+            <p>两位 AM 更倾向覆盖自己直辖团队，免费活动降低了对大团队活动的参与意愿。</p>
+          </div>
+          <div class="cell">
+            <span class="icon i-down">↓</span>
+            <h3>公共活动参与度</h3>
+            <p>当部分核心团队参与不足时，公共活动的带动效果和整体参与度会受到影响。</p>
+          </div>
+          <div class="cell">
+            <span class="icon i-violet">◎</span>
+            <h3>局部活动转化有限</h3>
+            <p>小团队免费活动能覆盖人群，但因资源和影响范围有限，转化效果一般。</p>
+          </div>
+          <div class="cell">
+            <span class="icon i-blue">→</span>
+            <h3>机制优化方向</h3>
+            <p>后续以“资源协同、活动共创、成果共晒”作为大团队活动机制的优化方向。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome">
+        <div class="kicker">06 / Product Mix</div>
+        <div class="tag">产品结构有支撑，也有风险</div>
+      </div>
+      <div class="split">
+        <div class="card">
+          <h3>产品线变化 YTD</h3>
+          <div class="bar-list">
+            <div class="bar-row">
+              <div class="bar-label">财富保费占比</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:72%;--c:var(--green)"></div></div>
+              <div class="bar-num up">+9.3pp</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">财富活动率</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:64%;--c:var(--green)"></div></div>
+              <div class="bar-num up">+5.1pp</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">健康 CI 占比</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:48%;--c:var(--green)"></div></div>
+              <div class="bar-num up">+1.3pp</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">个养保费占比</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:36%;--c:var(--red)"></div></div>
+              <div class="bar-num down">-9.0pp</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">个养活动率</div>
+              <div class="bar-track"><div class="bar-fill" style="--w:40%;--c:var(--red)"></div></div>
+              <div class="bar-num down">-7.2pp</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-title">
+          <h2>财富类支撑保费规模，个养与个帐医疗险可作为活动抓手</h2>
+          <p class="lead">产品结构支撑了部分保费规模，但主管数、优增和新人产能仍需同步提升。后续要同时抓财富客户经营、个养与医保账户医疗险（个帐）推动、组织供给建设。</p>
+          <div class="callout">
+            <h3>经营启示</h3>
+            <p>财富类继续作为短期业绩抓手；个养、医保账户医疗险（个帐）与新人训练可作为活动主题，用来提升参与和产能。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome">
+        <div class="kicker">07 / Root Cause Chain</div>
+        <div class="tag">原因链路</div>
+      </div>
+      <div class="section-title">
+        <h2>经营承压来自五个环节的共同影响</h2>
+        <div class="flow">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>核心主管牵引</h3>
+            <p>部分核心主管带动节奏需要恢复。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>团队稳定与氛围</h3>
+            <p>核心小团队稳定度和行动氛围需要提升。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>关键人储备</h3>
+            <p>近一年新人缺少能带动发展意愿的人。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <h3>活动协同</h3>
+            <p>大区活动与大团队活动需要形成更强合力。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">05</div>
+            <h3>新人持续产能</h3>
+            <p>新人活动率提升，持续产能与留存需要加强。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome">
+        <div class="kicker">08 / Strategy</div>
+        <div class="tag">后期举措</div>
+      </div>
+      <div class="section-title">
+        <h2>先做可控样板，再逐步带动整体恢复</h2>
+        <div class="timeline">
+          <div class="phase">
+            <h3>30 天：直辖小核心</h3>
+            <p>固定 3-5 个愿意动的人，围绕内容、名单、邀约、面谈和转化做周复盘。</p>
+          </div>
+          <div class="phase">
+            <h3>60 天：关键人筛选</h3>
+            <p>把关键人定义为能持续发内容、邀约客户、复盘动作、带动 2-3 人的人。</p>
+          </div>
+          <div class="phase">
+            <h3>90 天：样板活动</h3>
+            <p>活动聚焦线上线索承接、财富客户经营、个养与医保账户医疗险（个帐）推动、新人首单。</p>
+          </div>
+          <div class="phase">
+            <h3>中期：复制与协同</h3>
+            <p>用直辖样板反推大团队活动；对 AM 大区设计内容共创、嘉宾共用、成果共晒。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome">
+        <div class="kicker">09 / Activity Conversion Loop</div>
+        <div class="tag">活动转化驱动参与量</div>
+      </div>
+      <div class="split">
+        <div class="section-title">
+          <h2>先提升线下活动转换率，再带动活动参与量</h2>
+          <p class="lead">活动参与量的提升，核心取决于伙伴是否看到活动能带来客户、面谈和成交结果。后续用 AI 轻量化自媒体补充线索来源，并重点管理新人邀约量和邀约思路。</p>
+          <div class="bullets">
+            <div class="bullet"><div class="bullet-dot">1</div><p><strong>前端供给：</strong>用 AI 辅助内容选题、朋友圈/小红书文案和客户触达，降低新人启动成本。</p></div>
+            <div class="bullet"><div class="bullet-dot">2</div><p><strong>过程管理：</strong>重点追踪新人邀约量、邀约对象、邀约话术和复盘改进。</p></div>
+            <div class="bullet"><div class="bullet-dot">3</div><p><strong>结果牵引：</strong>用线下活动转换率证明活动价值，再反向提升下一场参与量。</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>每周盯 5 个结果指标</h3>
+          <div class="grid-2" style="margin-top:16px">
+            <div class="metric"><span class="icon i-blue">1</span><div class="label">AI 内容发布</div><div class="value blue">篇</div><div class="note">轻量化自媒体动作</div></div>
+            <div class="metric"><span class="icon i-blue">2</span><div class="label">重点新人邀约量</div><div class="value blue">人</div><div class="note">邀约对象与邀约思路</div></div>
+            <div class="metric"><span class="icon i-up">3</span><div class="label">线下到场人数</div><div class="value up">人</div><div class="note">活动参与量</div></div>
+            <div class="metric"><span class="icon i-up">4</span><div class="label">活动转换率</div><div class="value up">%</div><div class="note">面谈、成交、转介绍</div></div>
+          </div>
+          <div class="callout" style="margin-top:18px">
+            <h3>管理抓手</h3>
+            <p>每场活动后复盘“邀约来源、到场质量、转化结果”，把有效邀约方法复制给重点新人。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome">
+        <div class="kicker">10 / Closing</div>
+        <div class="tag">述职收口</div>
+      </div>
+      <div class="section-title">
+        <p class="quote">下一阶段先从直辖小范围建立样板，把线上引流、客户经营、招募和活动转化跑通，再逐步复制到更大范围。</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="icon i-blue">A</span>
+            <h3>承认结果</h3>
+            <p>组织发展、主管数、新人贡献、FYC 承压。</p>
+          </div>
+          <div class="card">
+            <span class="icon i-warn">B</span>
+            <h3>讲清原因</h3>
+            <p>主管牵引、关键人储备、活动协同、新人产能需要提升。</p>
+          </div>
+          <div class="card">
+            <span class="icon i-up">C</span>
+            <h3>给出路径</h3>
+            <p>先做直辖样板，再复制到大团队，逐步拉回增长。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="counter" id="counter">01 / 10</div>
+  <div class="nav">
+    <button id="prev" aria-label="上一页">‹</button>
+    <button id="next" aria-label="下一页">›</button>
+  </div>
+  <div class="progress" id="progress"></div>
+
+  <script>
+    const logoTemplate = document.getElementById('zhongwei-logo-template');
+    document.querySelectorAll('.logo-slot').forEach((slot) => {
+      slot.appendChild(logoTemplate.content.firstElementChild.cloneNode(true));
+    });
+
+    document.querySelectorAll('.slide:not(.cover-slide) .chrome').forEach((chrome) => {
+      const brand = document.createElement('div');
+      brand.className = 'brand-lockup chrome-brand';
+      const logo = logoTemplate.content.firstElementChild.cloneNode(true);
+      brand.appendChild(logo);
+      const text = document.createElement('div');
+      text.className = 'brand-text';
+      text.innerHTML = '<b>ALWAYS 众维</b><small>长虹众维团队</small>';
+      brand.appendChild(text);
+      chrome.prepend(brand);
+    });
+
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    let index = 0;
+
+    function show(i) {
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((slide, n) => slide.classList.toggle('active', n === index));
+      counter.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+      progress.style.width = ((index + 1) / slides.length * 100) + '%';
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    }
+
+    prev.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') show(index + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(index - 1);
+    });
+    show(0);
+  </script>
+</body>
+</html>
